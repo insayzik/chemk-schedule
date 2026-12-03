@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ЧЭМК Расписание</title>
     
-    <!-- Подключаем рукописный шрифт из Google Fonts -->
+    <!-- Подключаем рукописные шрифты из Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
@@ -14,19 +14,17 @@
         :root {
             --gold: #d4af37;
             --text-main: #ffffff;
+            --text-muted: #cccccc;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
+        /* Анимированный градиентный фон */
         body {
-            /* Устанавливаем картинку на фон. ВАЖНО: файл должен называться bg.jpg */
-            background-image: url('bg.jpg');
-            background-size: cover;
-            background-position: center top;
-            background-attachment: fixed;
-            background-color: #000;
+            background: linear-gradient(-45deg, #000000, #1a1a1a, #0d0d0d, #2a2a2a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
             
-            /* Шрифт по умолчанию для интерфейса */
             font-family: 'Caveat', cursive; 
             color: var(--text-main);
             min-height: 100vh;
@@ -34,89 +32,133 @@
             flex-direction: column;
             align-items: center;
             padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Эффект золотой пыли на фоне */
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background-image: radial-gradient(var(--gold) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.1;
+            animation: floatParticles 60s linear infinite;
+        }
+
+        @keyframes floatParticles {
+            0% { background-position: 0 0; }
+            100% { background-position: 500px 1000px; }
         }
 
         .app-container { 
             width: 100%; 
             max-width: 500px; 
-            /* Полупрозрачная черная подложка, чтобы текст читался поверх фото */
-            background: rgba(0, 0, 0, 0.75); 
+            background: rgba(15, 15, 15, 0.7); 
             border-radius: 20px;
-            padding: 20px;
-            backdrop-filter: blur(3px); /* Легкое размытие фона под текстом */
-            border: 1px solid rgba(212, 175, 55, 0.3); /* Тонкая золотая рамка */
+            padding: 25px;
+            backdrop-filter: blur(10px); /* Размытие заднего фона под карточкой */
+            border: 1px solid rgba(212, 175, 55, 0.3); 
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            z-index: 1;
         }
 
         /* Шапка */
-        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; border-bottom: 1px dashed var(--gold); padding-bottom: 10px;}
+        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; border-bottom: 1px dashed var(--gold); padding-bottom: 15px;}
         .header-left h1 { 
-            font-family: 'Marck Script', cursive; /* Более каллиграфичный шрифт для заголовка */
+            font-family: 'Marck Script', cursive;
             font-size: 38px; 
             color: var(--gold); 
             display: flex; 
             align-items: center; 
             gap: 10px; 
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
         }
-        .badge { font-family: 'Caveat', cursive; font-size: 18px; border: 1px solid var(--gold); padding: 2px 10px; border-radius: 20px; }
-        .header-left p { color: #ccc; font-size: 20px; margin-top: 5px; }
+        .badge { font-family: 'Caveat', cursive; font-size: 18px; border: 1px solid var(--gold); padding: 2px 10px; border-radius: 20px; color: var(--gold); }
+        .header-left p { color: var(--text-muted); font-size: 20px; margin-top: 5px; }
         
         .header-right { text-align: right; }
         .header-right .count { font-family: 'Marck Script', cursive; font-size: 48px; color: var(--gold); line-height: 1; }
-        .header-right .label { font-size: 18px; color: #ccc; }
+        .header-right .label { font-size: 18px; color: var(--text-muted); }
 
         /* Форма ввода */
         .input-panel { margin-bottom: 20px; }
-        .input-row { display: flex; gap: 15px; margin-bottom: 10px; }
+        .input-row { display: flex; gap: 15px; margin-bottom: 15px; }
         .input-group { flex: 1; display: flex; flex-direction: column; gap: 5px; }
         .input-group label { font-size: 22px; color: var(--gold); }
         .input-group input, .input-group select {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid #555;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
             color: white;
-            padding: 8px 12px;
+            padding: 10px 12px;
             border-radius: 8px;
-            font-size: 24px; /* Крупный шрифт для ввода */
+            font-size: 24px;
             font-family: 'Caveat', cursive;
             outline: none;
+            transition: all 0.3s;
         }
-        .input-group input:focus, .input-group select:focus { border-color: var(--gold); }
+        .input-group input:focus, .input-group select:focus { border-color: var(--gold); background: rgba(212, 175, 55, 0.1); }
+        .input-group select option { background: #1a1a1a; }
         
         .btn-main {
             width: 100%; padding: 12px; background: var(--gold); color: #000;
             border: none; border-radius: 8px; font-size: 26px; font-weight: 700;
             font-family: 'Caveat', cursive;
             cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
+        .btn-main:active { transform: scale(0.98); box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
 
         /* Список пар */
         .schedule-list { display: flex; flex-direction: column; gap: 15px; }
         
         .card {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.03);
             border-radius: 12px;
             padding: 15px;
             display: flex;
             align-items: center;
             gap: 15px;
             border-left: 3px solid var(--gold);
+            transition: transform 0.3s, background 0.3s;
+        }
+        .card:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.08);
         }
         
-        .time-col { min-width: 80px; text-align: center; border-right: 1px dashed #555; padding-right: 10px;}
+        .time-col { min-width: 80px; text-align: center; border-right: 1px dashed rgba(255,255,255,0.2); padding-right: 10px;}
         .time-col .pair-num { font-size: 32px; font-weight: 700; color: var(--gold); line-height: 1; font-family: 'Marck Script', cursive; }
         
         .subject-col { flex: 1; }
-        /* Рукописный шрифт для самих пар */
         .subject-col .subject { font-size: 26px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; line-height: 1.1; }
-        .subject-col .teacher { font-size: 20px; color: #aaa; }
+        .subject-col .teacher { font-size: 20px; color: var(--text-muted); }
 
-        .room-col { font-size: 32px; font-weight: 700; color: var(--gold); text-align: right; font-family: 'Marck Script', cursive;}
+        .room-col { font-size: 32px; font-weight: 700; color: var(--gold); text-align: right; font-family: 'Marck Script', cursive; text-shadow: 0 0 5px rgba(212,175,55,0.3);}
 
-        .footer { margin-top: 20px; text-align: center; color: #888; font-size: 18px; }
-        .empty-msg { text-align: center; color: #aaa; padding: 20px 0; font-size: 22px; }
-        .loading { text-align: center; color: var(--gold); padding: 20px; font-size: 24px; }
+        .footer { margin-top: 25px; text-align: center; color: rgba(255,255,255,0.3); font-size: 18px; }
+        .empty-msg { text-align: center; color: var(--text-muted); padding: 20px 0; font-size: 22px; }
+        .loading { text-align: center; color: var(--gold); padding: 20px; font-size: 24px; animation: pulse 1.5s infinite; }
+        
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
     </style>
 </head>
 <body>
+    <!-- Фоновая анимация -->
+    <div class="particles"></div>
+
     <div class="app-container">
         <div class="header">
             <div class="header-left">
@@ -162,18 +204,54 @@
                 groups: {
                     "ИС1-26": [ { pair: "1,2", info: "География, Иванова В.В., 307" }, { pair: "3,4", info: "Математика, Моисеева В.П., 312" } ],
                     "ИС3-26": [ { pair: "3,4", info: "География, Иванова В.В., 307" }, { pair: "5", info: "История, Ильина Р.П., 410" } ],
-                    // ... (Остальные группы остаются в коде, я их не удалял, чтобы не загромождать ответ, они есть в полном коде)
+                    "ПО1-25": [ { pair: "1", info: "½ Инж.графика, 1 п/г, Макарова О.Г., 305" }, { pair: "2", info: "Обраб.мет.резан.,стан. и инстр., Иванова Т.В., 314" }, { pair: "3", info: "½ Инж.графика, 2 п/г, Макарова О.Г., 305" } ],
+                    "ПО3-25": [ { pair: "1", info: "Обраб.мет.резан.,стан. и инстр., Иванова Т.В., 314" }, { pair: "2", info: "Тех.оборуд., Макарова О.Г., 305" } ],
+                    "М1-26": [ { pair: "2", info: "Русский язык, Васильева С.В., 406" }, { pair: "3", info: "История, Ильина Р.П., 410" }, { pair: "4", info: "Биология, Ефимова В.В., 317" } ],
+                    "ПО5-25": [ { pair: "3", info: "Обраб.мет.резан.,стан. и инстр., Иванова Т.В., 314" }, { pair: "4", info: "Материаловед., Егоров С.Н., 415" } ],
+                    "М3-26": [ { pair: "1", info: "История, Ильина Р.П., 410" }, { pair: "2", info: "Ин.язык, Александрова М.В., 412" }, { pair: "3", info: "Русский язык, Васильева С.В., 406" } ],
+                    "Р1-25": [ { pair: "1", info: "½ М,С и С, 1 п/г, Киселев С.В., 318" }, { pair: "2", info: "Материаловед., Егоров С.Н., 415" }, { pair: "3", info: "½ М,С и С, 2 п/г, Киселев С.В., 318" }, { pair: "4", info: "Математика, Яковлева В.А., 408" } ],
+                    "М5-26": [ { pair: "2", info: "Ин.язык, Натина Е.И., 421" }, { pair: "3", info: "Математика, Яковлева В.А., 408" } ],
+                    "Р3-25": [ { pair: "1,2,3,4", info: "Электротех. и электрон., Андреев А.Н., 323 (5 кор.)" }, { pair: "4", info: "Физ.культ., Мартьянов С.М.., с/з" } ],
+                    "О1-25": [ { pair: "1", info: "½ Тех.черчение, 1 п/г, Петрова Е.В., 401" }, { pair: "2", info: "Тех.черчение, Петрова Е.В., 401" }, { pair: "3", info: "½ Тех.черчение, 2 п/г, Петрова Е.В., 401" } ],
+                    "М7-26": [ { pair: "1", info: "Математика, Моисеева В.П., 312" }, { pair: "2", info: "Русский язык, Васильева Н.Е., 418" } ],
+                    "ПО1-26": [ { pair: "1", info: "Ин.язык, Александрова М.В., 412" }, { pair: "2", info: "История, Ильина Р.П., 410" } ],
+                    "О3-25": [ { pair: "1,2,3", info: "½ УП.02.01, 1 п/г, Протасов Д.В., 133М" }, { pair: "1,2,3", info: "½ УП.02.01, 2 п/г, Яковлев В.Б., 109М (1 кор.)" } ],
+                    "ПО3-26": [ { pair: "2", info: "Информат., Автономова Н.В./Миронов Е.П., 212/206" }, { pair: "3", info: "Ин.язык, Александрова М.В., 412" } ],
+                    "М1-24": [ { pair: "3,4", info: "МДК.01.02, Гурьянов В.В., 245М" }, { pair: "5", info: "Физ.культ., Мартьянов С.М.., с/з" } ],
+                    "Р1-26": [ { pair: "1", info: "Информат., Миронов Е.П./Автономова Н.В., 206/212" }, { pair: "2", info: "Физ.культ., Михайлов Г.В., с/з" }, { pair: "3", info: "Литература, Васильева Н.Е., 418" } ],
+                    "М3-24": [ { pair: "4,5", info: "МДК.01.01, Иванов Д.А., 246М" }, { pair: "6", info: "Физ.культ., Мартьянов С.М.., с/з" } ],
+                    "Р1-24": [ { pair: "1,2,3", info: "½ Програм.сист.с ПУ, 2 п/г, Николаев О.А., 102М(1 к.)" }, { pair: "4,5,6", info: "½ Програм.сист.с ПУ, 1 п/г, Николаев О.А., 102М(1 к.)" } ],
+                    "Р3-26": [ { pair: "2", info: "½ Химия, 1 п/г, Данилова Е.А., 423" }, { pair: "3", info: "Информат., Миронов Е.П./Автономова Н.В., 206/212" }, { pair: "4", info: "½ Химия, 2 п/г, Данилова Е.А., 423" } ],
+                    "Р3-24": [ { pair: "1,2,3", info: "УП.02.01, Воробьев Д.Е., 109М (1 кор.)" } ],
+                    "О1-26": [ { pair: "1", info: "½ Химия, 2 п/г, Ефимова В.В., 317" }, { pair: "2", info: "Математика, Моисеева В.П., 312" }, { pair: "3", info: "½ Химия, 1 п/г, Ефимова В.В., 317" } ],
+                    "Р5-24": [ { pair: "—", info: "День самостоятельной работы" } ],
+                    "ПО1-24": [ { pair: "—", info: "ПП.05.01 Производственная практика" } ],
+                    "О3-26": [ { pair: "1", info: "½ Химия, 2 п/г, Данилова Е.А., 423" }, { pair: "2", info: "ОБиЗР, Ефимова В.В., 317" }, { pair: "3", info: "½ Химия, 1 п/г, Данилова Е.А., 423" } ],
+                    "ПО3-24": [ { pair: "—", info: "ПП.05.01 Производственная практика" } ],
+                    "А1-23": [ { pair: "—", info: "ПП.06.01 Производственная практика" } ],
+                    "М1-25": [ { pair: "1", info: "Тех.мех., Егоров С.Н., 415" }, { pair: "2", info: "МС и С, Киселев С.В., 318" }, { pair: "3", info: "Физ.культ., Михайлов Г.В., с/з" }, { pair: "4", info: "МС и С, Киселев С.В., 318" } ],
+                    "А3-23": [ { pair: "—", info: "ПП.06.01 Производственная практика" } ],
+                    "А5-23": [ { pair: "—", info: "ПП.06.01 Производственная практика" } ],
+                    "М1-23": [ { pair: "—", info: "ПП.05.01 Производственная практика" } ],
+                    "М3-25": [ { pair: "3", info: "Ин.язык в ПД, Натина Е.И., 421" }, { pair: "4", info: "История России, Ильина Р.П., 410" }, { pair: "5", info: "МС и С, Киселев С.В., 318" }, { pair: "6", info: "½ М,С и С, 2 п/г, Киселев С.В., 318" } ],
+                    "М3-23": [ { pair: "—", info: "ПП.05.01 Производственная практика" } ],
+                    "ПО1-23": [ { pair: "—", info: "ПП.03.01 Производственная практика" } ],
+                    "ПО3-23": [ { pair: "—", info: "ПП.03.01 Производственная практика" } ]
                 }
             }
         };
 
-        window.addEventListener('DOMContentLoaded', () => { updateSchedule(); });
+        // ================= ЛОГИКА =================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSchedule();
+        });
 
         async function updateSchedule() {
             const groupInput = document.getElementById('inputGroup').value.trim().toUpperCase();
             const buildingInput = document.getElementById('inputBuilding').value;
             
             document.getElementById('displayGroup').innerHTML = `${groupInput} <span class="badge" id="displayBuilding">${buildingInput} корпус</span>`;
+            
             const output = document.getElementById('scheduleOutput');
             output.innerHTML = '<div class="loading">Загрузка...</div>';
 
@@ -247,7 +325,7 @@
                     room = parts[1];
                 }
 
-                let subGroupHtml = subject.includes('½') ? `<div style="font-size:16px; color:var(--gold);">Подгруппа</div>` : '';
+                let subGroupHtml = subject.includes('½') ? `<div style="font-size:16px; color:var(--gold); font-family:'Caveat', cursive;">Подгруппа</div>` : '';
 
                 html += `
                     <div class="card">
